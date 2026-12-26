@@ -5451,9 +5451,11 @@ Output only the single message text. Do not include any quotes, markdown headers
     res.json({ skills: ECOMMERCE_SKILLS });
   });
 
-  // Execute an eCommerce Skill playbook against live store/product context
-  app.post('/api/gemini/ecommerce-skill', requireRole('admin', 'seller'), async (req: AuthedRequest, res) => {
+  // Execute an eCommerce Skill playbook against live product context (and store-wide analytics for admins only)
+  app.post('/api/gemini/ecommerce-skill', async (req, res) => {
     try {
+      const { user: viewer } = getViewerContext(req);
+      const isAdmin = viewer?.role === 'admin';
       const {
         skillId,
         stage,
@@ -5468,24 +5470,43 @@ Output only the single message text. Do not include any quotes, markdown headers
 
       const skill = ECOMMERCE_SKILLS.find((s) => s.id === skillId) || ECOMMERCE_SKILLS[0];
 
-      await Promise.all([
-        DatasheetService.syncProductsFromPostgreSQLIfNeeded(),
-        DatasheetService.syncOrdersFromPostgreSQLIfNeeded(),
-        DatasheetService.syncUsersFromPostgreSQLIfNeeded(),
-      ]).catch(() => {});
+      await DatasheetService.syncProductsFromPostgreSQLIfNeeded().catch(() => {});
+      if (isAdmin) {
+        await Promise.all([
+          DatasheetService.syncOrdersFromPostgreSQLIfNeeded(),
+          DatasheetService.syncUsersFromPostgreSQLIfNeeded(),
+        ]).catch(() => {});
+      }
 
-      const analytics = DatasheetService.getAnalyticsSummary();
-      const paidOrders = analytics.salesCount || 0;
-      const aov = paidOrders > 0 ? analytics.revenue / paidOrders : 0;
-      const storeSummary = {
-        revenue: analytics.revenue,
-        ordersCount: analytics.ordersCount,
-        salesCount: analytics.salesCount,
-        usersCount: analytics.usersCount,
-        conversionRate: analytics.conversionRate,
-        aov: parseFloat(aov.toFixed(2)),
-        topProductNames: analytics.topProducts.slice(0, 5).map((p) => p.name),
-      };
+      let storeSummary: {
+        revenue?: number;
+        ordersCount?: number;
+        salesCount?: number;
+        usersCount?: number;
+        conversionRate?: number;
+        aov?: number;
+        topProductNames?: string[];
+      } = {};
+
+      if (isAdmin) {
+        const analytics = DatasheetService.getAnalyticsSummary();
+        const paidOrders = analytics.salesCount || 0;
+        const aov = paidOrders > 0 ? analytics.revenue / paidOrders : 0;
+        storeSummary = {
+          revenue: analytics.revenue,
+          ordersCount: analytics.ordersCount,
+          salesCount: analytics.salesCount,
+          usersCount: analytics.usersCount,
+          conversionRate: analytics.conversionRate,
+          aov: parseFloat(aov.toFixed(2)),
+          topProductNames: analytics.topProducts.slice(0, 5).map((p) => p.name),
+        };
+      } else {
+        const { items: catalogProducts } = DatasheetService.listRecords('products', undefined, undefined, 1, 5);
+        storeSummary = {
+          topProductNames: (catalogProducts as Product[]).slice(0, 5).map((p) => p.name),
+        };
+      }
 
       const selectedProduct = productId
         ? (DatasheetService.getRecord('products', String(productId)) as Product | null)
