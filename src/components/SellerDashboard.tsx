@@ -6,11 +6,12 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { Product } from '../types';
-import { Plus, Trash2, Edit2, ShieldAlert, Award, Layers, ShoppingBag, DollarSign, Radio, Package, Sparkles, Facebook, Linkedin, Loader2, ChevronDown, ChevronUp, Download, CloudUpload, Video, VideoOff, Youtube, Instagram, Film, Share2, Link as LinkIcon, ExternalLink, FileSpreadsheet } from 'lucide-react';
+import { Plus, Trash2, Edit2, ShieldAlert, Award, Layers, ShoppingBag, DollarSign, Radio, Package, Sparkles, Facebook, Linkedin, Loader2, ChevronDown, ChevronUp, Download, CloudUpload, Video, VideoOff, Youtube, Instagram, Film, Share2, Link as LinkIcon, ExternalLink, FileSpreadsheet, Compass } from 'lucide-react';
 import { SellerLocationMarketing } from './SellerLocationMarketing';
 import { SellerLiveStudio } from './SellerLiveStudio';
 import { S3ImageUploader } from './S3ImageUploader';
 import { BulkProductImportModal } from './BulkProductImportModal';
+import { SellerSkillsPanel } from './SellerSkillsPanel';
 import { parseJsonOrNull, parseJsonOrThrow, parseJsonSafe, formatHttpStatus } from '../utils/safeJson';
 import { normalizeSellerId } from '../utils/seller';
 import { getFallbackImage, resolveImageUrl } from '../utils/imageFallback';
@@ -24,7 +25,7 @@ export const SellerDashboard: React.FC = () => {
   const [catalogScope, setCatalogScope] = useState<'mine' | 'all'>('mine');
   const userSelectedScopeRef = useRef(false);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'inventory' | 'live' | 's3_media'>('inventory');
+  const [activeTab, setActiveTab] = useState<'inventory' | 'live' | 's3_media' | 'skills'>('inventory');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBulkImportModalOpen, setIsBulkImportModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
@@ -563,7 +564,7 @@ export const SellerDashboard: React.FC = () => {
       </div>
 
       {/* Tab Switcher */}
-      <div className="flex border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-wrap border-b border-neutral-200 dark:border-neutral-800">
         <button
           onClick={() => setActiveTab('inventory')}
           className={`px-6 py-3 text-xs font-black uppercase tracking-wider border-b-2 transition flex items-center gap-2 cursor-pointer ${
@@ -575,6 +576,18 @@ export const SellerDashboard: React.FC = () => {
         >
           <Package className="h-4 w-4" />
           Inventory Catalog
+        </button>
+        <button
+          onClick={() => setActiveTab('skills')}
+          className={`px-6 py-3 text-xs font-black uppercase tracking-wider border-b-2 transition flex items-center gap-2 cursor-pointer ${
+            activeTab === 'skills'
+              ? 'border-emerald-600 text-emerald-600 dark:border-emerald-400 dark:text-emerald-400'
+              : 'border-transparent text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300'
+          }`}
+          id="btn-tab-skills"
+        >
+          <Compass className="h-4 w-4" />
+          Growth &amp; Skills
         </button>
         <button
           onClick={() => setActiveTab('s3_media')}
@@ -767,6 +780,8 @@ export const SellerDashboard: React.FC = () => {
             })()}
           </div>
         </>
+      ) : activeTab === 'skills' ? (
+        <SellerSkillsPanel products={products} />
       ) : activeTab === 's3_media' ? (
         <S3ImageUploader
           onMediaUploaded={(mediaUrl) => {

@@ -1,7 +1,7 @@
 /** Mounted at /api/quicksync behind the app's admin-role guard. */
 import crypto from 'crypto';
 import express from 'express';
-import { poolProxy, getActiveDatabaseInfo } from '../../db/index';
+import { poolProxy, getActiveDatabaseInfo, isDatabaseConfigured } from '../../db/index';
 import { DatasheetService } from '../datasheet.service';
 import type { Product } from '../../types';
 import { QUICKSYNC_SCHEMA } from './schema';
@@ -99,7 +99,13 @@ export function createQuickSyncRouter(onCatalogChange: (action: 'created' | 'sto
     );
   });
 
-  router.use(async (_req, res, next) => {
+  router.use(async (req, res, next) => {
+    if (!isDatabaseConfigured()) {
+      if (req.method === 'GET' && req.path === '/jobs') {
+        return res.json([]);
+      }
+      return res.status(503).json({ message: 'QuickSync needs a configured PostgreSQL connection.' });
+    }
     // Sync state must be durable; refuse to run without PostgreSQL.
     try {
       await ensureSchema();

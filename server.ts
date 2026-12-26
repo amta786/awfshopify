@@ -28,6 +28,10 @@ import express from 'express';
 import path from 'path';
 import nodemailer from 'nodemailer';
 import { DatasheetService } from './src/services/datasheet.service';
+import {
+  ECOMMERCE_SKILLS,
+  buildFallbackSkillReport,
+} from './src/data/ecommerceSkills';
 import { poolProxy, getActiveDatabaseInfo } from './src/db/index';
 import { SpringBackendService, isSpringBackendConfigured, getSpringBackendInfo } from './src/services/springBackend.service';
 import { PaymentService } from './src/services/payment/payment.service';
@@ -5438,6 +5442,150 @@ Output only the single message text. Do not include any quotes, markdown headers
       res.json({
         message: defaultMessage,
         isFallback: true
+      });
+    }
+  });
+
+  // Curated eCommerce Skills catalog (adapted from nexscope-ai/eCommerce-Skills)
+  app.get('/api/skills', (_req, res) => {
+    res.json({ skills: ECOMMERCE_SKILLS });
+  });
+
+  // Execute an eCommerce Skill playbook against live store/product context
+  app.post('/api/gemini/ecommerce-skill', requireRole('admin', 'seller'), async (req: AuthedRequest, res) => {
+    try {
+      const {
+        skillId,
+        stage,
+        goal,
+        bottleneck,
+        targetPlatform,
+        monthlyBudget,
+        unitEconomics,
+        productId,
+        customNotes,
+      } = req.body || {};
+
+      const skill = ECOMMERCE_SKILLS.find((s) => s.id === skillId) || ECOMMERCE_SKILLS[0];
+
+      await Promise.all([
+        DatasheetService.syncProductsFromPostgreSQLIfNeeded(),
+        DatasheetService.syncOrdersFromPostgreSQLIfNeeded(),
+        DatasheetService.syncUsersFromPostgreSQLIfNeeded(),
+      ]).catch(() => {});
+
+      const analytics = DatasheetService.getAnalyticsSummary();
+      const paidOrders = analytics.salesCount || 0;
+      const aov = paidOrders > 0 ? analytics.revenue / paidOrders : 0;
+      const storeSummary = {
+        revenue: analytics.revenue,
+        ordersCount: analytics.ordersCount,
+        salesCount: analytics.salesCount,
+        usersCount: analytics.usersCount,
+        conversionRate: analytics.conversionRate,
+        aov: parseFloat(aov.toFixed(2)),
+        topProductNames: analytics.topProducts.slice(0, 5).map((p) => p.name),
+      };
+
+      const selectedProduct = productId
+        ? (DatasheetService.getRecord('products', String(productId)) as Product | null)
+        : null;
+
+      const fallbackParams = {
+        skill,
+        stage: typeof stage === 'string' ? stage : undefined,
+        goal: typeof goal === 'string' ? goal : undefined,
+        bottleneck: typeof bottleneck === 'string' ? bottleneck : undefined,
+        targetPlatform: typeof targetPlatform === 'string' ? targetPlatform : undefined,
+        monthlyBudget: typeof monthlyBudget === 'string' ? monthlyBudget : undefined,
+        storeSummary,
+        product: selectedProduct
+          ? {
+              name: selectedProduct.name,
+              category: selectedProduct.category,
+              brand: selectedProduct.brand,
+              price: selectedProduct.price,
+              sku: selectedProduct.sku,
+              stock: selectedProduct.stock,
+              description: selectedProduct.description,
+            }
+          : undefined,
+      };
+
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        return res.json({
+          skillId: skill.id,
+          skillName: skill.name,
+          report: buildFallbackSkillReport(fallbackParams),
+          isFallback: true,
+        });
+      }
+
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      });
+
+      const prompt = [
+        `You are an expert e-commerce strategist running the "${skill.name}" skill playbook.`,
+        `Framework guidance: ${skill.promptGuidance}`,
+        `Required output sections: ${skill.outputSections.join(', ')}.`,
+        `Format the output in clean, scannable Markdown with concise bullet points and Markdown tables where useful.`,
+        `Store live snapshot: ${JSON.stringify(storeSummary)}`,
+        selectedProduct
+          ? `Selected product: ${JSON.stringify({
+              id: selectedProduct.id,
+              name: selectedProduct.name,
+              category: selectedProduct.category,
+              brand: selectedProduct.brand,
+              price: selectedProduct.price,
+              discount: selectedProduct.discount,
+              sku: selectedProduct.sku,
+              stock: selectedProduct.stock,
+              rating: selectedProduct.rating,
+              description: selectedProduct.description,
+            })}`
+          : '',
+        unitEconomics ? `Unit economics inputs & metrics: ${JSON.stringify(unitEconomics)}` : '',
+        stage ? `Business stage: ${String(stage)}` : '',
+        bottleneck ? `Primary bottleneck: ${String(bottleneck)}` : '',
+        targetPlatform ? `Target channel(s): ${String(targetPlatform)}` : '',
+        monthlyBudget ? `Monthly marketing budget: ${String(monthlyBudget)}` : '',
+        goal ? `Growth goal: ${String(goal)}` : '',
+        customNotes ? `Extra seller/admin notes: ${String(customNotes).slice(0, 1000)}` : '',
+        'Ground every recommendation in the provided numbers and clearly mark any assumed figures.',
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+
+      const response = await ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: prompt,
+      });
+
+      const report = response.text?.trim() || buildFallbackSkillReport(fallbackParams);
+      return res.json({
+        skillId: skill.id,
+        skillName: skill.name,
+        report,
+        isFallback: !response.text?.trim(),
+      });
+    } catch (err: any) {
+      console.warn('[eCommerce Skills] Serving structured fallback:', err?.message || err);
+      const skill = ECOMMERCE_SKILLS.find((s) => s.id === req.body?.skillId) || ECOMMERCE_SKILLS[0];
+      return res.json({
+        skillId: skill.id,
+        skillName: skill.name,
+        report: buildFallbackSkillReport({
+          skill,
+          stage: req.body?.stage,
+          goal: req.body?.goal,
+          bottleneck: req.body?.bottleneck,
+          targetPlatform: req.body?.targetPlatform,
+          monthlyBudget: req.body?.monthlyBudget,
+        }),
+        isFallback: true,
       });
     }
   });

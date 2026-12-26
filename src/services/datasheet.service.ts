@@ -2037,6 +2037,17 @@ export class DatasheetService {
     status?: string;
   }): Promise<PaymentRecord[]> {
     this.init();
+    const filterLocal = (items: PaymentRecord[]) =>
+      items.filter(p => {
+        if (filters?.orderId && p.orderId !== filters.orderId) return false;
+        if (filters?.buyerId && p.buyerId !== filters.buyerId) return false;
+        if (filters?.sellerId && p.sellerId !== filters.sellerId) return false;
+        if (filters?.status && p.status !== filters.status) return false;
+        return true;
+      });
+    if (!this.hasRemotePersistence()) {
+      return filterLocal(this.db?.payments || []);
+    }
     try {
       const useSpring = isSpringBackendConfigured();
       if (!useSpring && !this.schemaInitialized) {
