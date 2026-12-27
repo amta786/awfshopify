@@ -88,6 +88,7 @@ export function createQuickSyncRouter(onCatalogChange: (action: 'created' | 'sto
   const router = express.Router();
 
   router.get('/status', (_req, res) => {
+    res.setHeader('X-QuickSync-Db', isDatabaseConfigured() ? 'configured' : 'unconfigured');
     res.json(
       Object.entries(channels).map(([platform, c]) => ({
         platform,
@@ -101,7 +102,7 @@ export function createQuickSyncRouter(onCatalogChange: (action: 'created' | 'sto
 
   router.use(async (req, res, next) => {
     if (!isDatabaseConfigured()) {
-      if (req.method === 'GET' && req.path === '/jobs') {
+      if (req.method === 'GET' && (req.path === '/jobs' || req.path === '/conflicts')) {
         return res.json([]);
       }
       return res.status(503).json({ message: 'QuickSync needs a configured PostgreSQL connection.' });
