@@ -5,7 +5,7 @@ import { parseJsonSafe } from '../utils/safeJson';
 interface Conflict { id: string; connection_id: string; sku: string; internal_value: number; external_value: number }
 interface Job { id: string; platform: string; direction: string; status: string; processed_items: number; failed_items: number; created_at: string }
 
-interface Channel { platform: string; label: string; configured: boolean; canCreate: boolean; pricesEnabled: boolean }
+interface Channel { platform: string; label: string; configured: boolean; canCreate: boolean; pricesEnabled: boolean; missingEnv?: string[] }
 
 const button = 'px-4 py-2 rounded-lg text-xs font-bold border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200 disabled:opacity-50 cursor-pointer';
 const card = 'p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 space-y-3 text-xs text-neutral-700 dark:text-neutral-300';
@@ -191,7 +191,20 @@ export function QuickSyncPanel() {
                 </button>
               ))}
             </div>
-            {!ready && <p>Set this platform's variables on the server (see docs/QUICKSYNC.md).</p>}
+            {!ready && (
+              <div className="p-3 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-950/20 text-amber-900 dark:text-amber-200 space-y-1">
+                <p className="font-bold">
+                  {label} is not connected yet — buttons stay disabled until its API keys are added in Settings → Secrets (and the server is restarted).
+                </p>
+                {channel?.missingEnv && channel.missingEnv.length > 0 ? (
+                  <p className="text-[11px] font-mono">
+                    Missing: {channel.missingEnv.join(', ')}
+                  </p>
+                ) : (
+                  <p className="text-[11px]">Set this platform&apos;s variables on the server (see docs/QUICKSYNC.md).</p>
+                )}
+              </div>
+            )}
             {ready && !channel?.pricesEnabled && <p>Prices are off: set the {label} price rate. Only stock is pushed.</p>}
             {(['push', 'import'] as const).map((d) => (
               <div key={d} className="flex flex-wrap items-center gap-2">

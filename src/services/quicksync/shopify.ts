@@ -10,7 +10,11 @@ export interface ShopifyVariant extends ChannelItem {
 }
 
 export function shopifyConfig() {
-  const domain = (process.env.SHOPIFY_STORE_DOMAIN || '').trim().toLowerCase();
+  const domain = (process.env.SHOPIFY_STORE_DOMAIN || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/\/.*$/, '');
   const token = (process.env.SHOPIFY_ACCESS_TOKEN || '').trim();
   const clientId = (process.env.SHOPIFY_CLIENT_ID || '').trim();
   const clientSecret = (process.env.SHOPIFY_CLIENT_SECRET || '').trim();
@@ -36,8 +40,37 @@ async function accessToken(): Promise<string> {
     }),
     signal: AbortSignal.timeout(10_000),
   });
-  if (!res.ok) throw new Error(`Shopify authentication failed (HTTP ${res.status})`);
-  const data: any = await res.json();
+  const rawText = await res.text().catch(() => '');
+  let data: any = {};
+  try {
+    data = rawText ? JSON.parse(rawText) : {};
+  } catch {
+    data = {};
+  }
+  if (!res.ok) {
+    const htmlTitleMatch = rawText.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const htmlHeadingMatch = rawText.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/i);
+    const fallbackText = (htmlHeadingMatch?.[1] || htmlTitleMatch?.[1] || rawText)
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const rawDetail =
+      (typeof data.error_description === 'string' && data.error_description) ||
+      (typeof data.error === 'string' && data.error) ||
+      (typeof data.errors === 'string' && data.errors) ||
+      fallbackText;
+    const safeDetail = rawDetail.replace(/\s+/g, ' ').trim().slice(0, 180);
+    const hint =
+      res.status === 400
+        ? ' Verify SHOPIFY_STORE_DOMAIN, SHOPIFY_CLIENT_ID, and SHOPIFY_CLIENT_SECRET (and that the app is installed on this store), or set SHOPIFY_ACCESS_TOKEN (shpat_...) instead.'
+        : '';
+    throw new Error(
+      `Shopify authentication failed (HTTP ${res.status}${safeDetail ? `: ${safeDetail}` : ''}).${hint}`
+    );
+  }
+  if (!data?.access_token || typeof data.access_token !== 'string') {
+    throw new Error('Shopify authentication response did not include an access_token.');
+  }
   cachedToken = {
     key,
     value: data.access_token,

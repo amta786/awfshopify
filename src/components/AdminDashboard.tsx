@@ -6,7 +6,7 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { Order, User, Product, AnalyticsSummary, PaymentRecord } from '../types';
-import { Shield, TrendingUp, ShoppingBag, Users, DollarSign, Package, BadgeCheck, FileSpreadsheet, Layers, CreditCard, Truck, AlertCircle, RefreshCw, Compass } from 'lucide-react';
+import { Shield, TrendingUp, ShoppingBag, Users, DollarSign, Package, BadgeCheck, FileSpreadsheet, Layers, CreditCard, Truck, AlertCircle, RefreshCw, Compass, Trash2, Loader2, Search } from 'lucide-react';
 import { updateOrderInSheet, syncProductsToSheet, syncUsersToSheet, getAccessToken } from '../services/googleSheets.service';
 import { parseJsonOrNull, parseJsonSafe } from '../utils/safeJson';
 import { getFallbackImage, resolveImageUrl } from '../utils/imageFallback';
@@ -16,10 +16,16 @@ import { GrowthStrategyPanel } from './GrowthStrategyPanel';
 
 export const AdminDashboard: React.FC = () => {
   const { formatPrice, user, showToast } = useApp();
-  const [adminTab, setAdminTab] = useState<'overview' | 'growth' | 'shipping' | 'quicksync'>('overview');
+  const [adminTab, setAdminTab] = useState<'overview' | 'products' | 'growth' | 'shipping' | 'quicksync'>('overview');
   const [analytics, setAnalytics] = useState<AnalyticsSummary | null>(null);
   const [users, setUsers] = useState<User[]>([]);
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [productsLoading, setProductsLoading] = useState(false);
+  const [productsError, setProductsError] = useState<string | null>(null);
+  const [productSearch, setProductSearch] = useState('');
+  const [productPendingDelete, setProductPendingDelete] = useState<Product | null>(null);
+  const [deletingProductId, setDeletingProductId] = useState<string | null>(null);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [updatingStatus, setUpdatingStatus] = useState<string>('');
   const [loading, setLoading] = useState(true);
@@ -119,6 +125,21 @@ export const AdminDashboard: React.FC = () => {
       if (!cancelled) setPayments(data.items || []);
     };
 
+    const loadProducts = async () => {
+      if (!cancelled) {
+        setProductsLoading(true);
+        setProductsError(null);
+      }
+      const res = await fetch('/api/products?limit=500&sortBy=newest&fresh=1', { cache: 'no-store' });
+      const data = await parseJsonOrNull<{ items?: Product[]; message?: string }>(res);
+      if (!res.ok || !data || !Array.isArray(data.items)) {
+        throw new Error(data?.message || `Failed to load catalog products (HTTP ${res.status}).`);
+      }
+      if (!cancelled) {
+        setProducts(data.items);
+      }
+    };
+
     Promise.allSettled([
       loadAnalytics().catch((e: any) => {
         if (!cancelled) {
@@ -132,14 +153,105 @@ export const AdminDashboard: React.FC = () => {
       loadPayments().catch((e: any) => {
         if (!cancelled) console.warn('Admin payments fetch notice:', e?.message || e);
       }),
+      loadProducts()
+        .catch((e: any) => {
+          if (!cancelled) {
+            console.warn('Admin products fetch notice:', e?.message || e);
+            setProductsError(e?.message || 'Unable to load catalog products.');
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setProductsLoading(false);
+        }),
     ]).finally(() => {
       if (!cancelled) setLoading(false);
     });
 
+    const handleRefreshProducts = () => {
+      loadProducts()
+        .catch((e: any) => {
+          if (!cancelled) setProductsError(e?.message || 'Unable to load catalog products.');
+        })
+        .finally(() => {
+          if (!cancelled) setProductsLoading(false);
+        });
+    };
+    window.addEventListener('refresh-products', handleRefreshProducts);
+
     return () => {
       cancelled = true;
+      window.removeEventListener('refresh-products', handleRefreshProducts);
     };
   }, [retryKey]);
+
+  const reloadAdminProducts = async () => {
+    setProductsLoading(true);
+    setProductsError(null);
+    try {
+      const res = await fetch('/api/products?limit=500&sortBy=newest&fresh=1', { cache: 'no-store' });
+      const data = await parseJsonOrNull<{ items?: Product[]; message?: string }>(res);
+      if (!res.ok || !data || !Array.isArray(data.items)) {
+        throw new Error(data?.message || `Failed to load catalog products (HTTP ${res.status}).`);
+      }
+      setProducts(data.items);
+    } catch (e: any) {
+      setProductsError(e?.message || 'Unable to load catalog products.');
+    } finally {
+      setProductsLoading(false);
+    }
+  };
+
+  const handleDeleteProduct = async (product: Product) => {
+    if (user?.role !== 'admin') {
+      showToast({ type: 'error', title: 'Forbidden', message: 'Admin role is required to delete any catalog product.' });
+      return;
+    }
+    setDeletingProductId(product.id);
+    try {
+      const res = await fetch(`/api/products/${encodeURIComponent(product.id)}`, {
+        method: 'DELETE',
+      });
+      const data = await parseJsonOrNull<{ message?: string; success?: boolean }>(res);
+      if (res.ok) {
+        setProducts((prev) => prev.filter((p) => p.id !== product.id));
+        setAnalytics((prev) =>
+          prev
+            ? {
+                ...prev,
+                topProducts: prev.topProducts.filter((tp) => tp.id !== product.id),
+              }
+            : prev
+        );
+        setProductPendingDelete(null);
+        showToast({
+          type: 'success',
+          title: 'Product Deleted',
+          message: `"${product.name}" was permanently removed from the catalog.`,
+        });
+        try { localStorage.setItem('eco_catalog_updated_at', String(Date.now())); } catch {}
+        window.dispatchEvent(new Event('refresh-products'));
+      } else {
+        const msg =
+          data?.message ||
+          (res.status === 401
+            ? 'Your admin session has expired. Please sign in again.'
+            : res.status === 403
+              ? 'Admin authorization is required to delete this product.'
+              : res.status === 404
+                ? 'This product was already deleted.'
+                : `Failed to delete product (HTTP ${res.status}).`);
+        showToast({ type: 'error', title: 'Delete Failed', message: msg });
+      }
+    } catch (e: any) {
+      showToast({
+        type: 'error',
+        title: 'Delete Failed',
+        message: e?.message || 'Network error while deleting product.',
+      });
+    } finally {
+      setDeletingProductId(null);
+    }
+  };
 
   if (loading) {
     return (
@@ -344,6 +456,19 @@ export const AdminDashboard: React.FC = () => {
         </button>
         <button
           type="button"
+          onClick={() => setAdminTab('products')}
+          id="btn-admin-tab-products"
+          className={`px-4 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+            adminTab === 'products'
+              ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
+              : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+          }`}
+        >
+          <Package className="h-4 w-4" />
+          Products ({products.length})
+        </button>
+        <button
+          type="button"
           onClick={() => setAdminTab('growth')}
           className={`px-4 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
             adminTab === 'growth'
@@ -380,7 +505,145 @@ export const AdminDashboard: React.FC = () => {
         </button>
       </div>
 
-      {adminTab === 'growth' ? (
+      {adminTab === 'products' ? (
+        <div className="bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 rounded-3xl p-6 shadow-md space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-black tracking-wider text-neutral-400 uppercase font-mono flex items-center gap-1.5">
+                <Package className="h-4 w-4 text-neutral-600 dark:text-neutral-300" />
+                Catalog Product Management ({products.length})
+              </h3>
+              <p className="text-xs text-neutral-500 mt-1">
+                Admins can permanently remove any product listing across all sellers.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="relative">
+                <Search className="h-3.5 w-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={productSearch}
+                  onChange={(e) => setProductSearch(e.target.value)}
+                  placeholder="Search name, SKU, seller..."
+                  className="pl-8 pr-3 py-1.5 text-xs bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg focus:outline-hidden w-56"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={reloadAdminProducts}
+                disabled={productsLoading}
+                className="px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${productsLoading ? 'animate-spin' : ''}`} />
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          {productsError && (
+            <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-xs text-red-700 dark:text-red-300 flex items-center justify-between gap-2">
+              <span>{productsError}</span>
+              <button
+                type="button"
+                onClick={reloadAdminProducts}
+                className="font-bold underline cursor-pointer shrink-0"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
+          {productsLoading && products.length === 0 ? (
+            <div className="py-12 text-center text-xs text-neutral-400 flex items-center justify-center gap-2">
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Loading catalog products...
+            </div>
+          ) : (() => {
+            const q = productSearch.trim().toLowerCase();
+            const filtered = q
+              ? products.filter((p) =>
+                  [p.name, p.sku, p.category, p.sellerId, p.brand]
+                    .filter(Boolean)
+                    .some((field) => String(field).toLowerCase().includes(q))
+                )
+              : products;
+
+            if (filtered.length === 0) {
+              return (
+                <div className="py-12 text-center text-xs text-neutral-400 italic">
+                  {products.length === 0 ? 'No products found in the catalog.' : 'No products match your search.'}
+                </div>
+              );
+            }
+
+            return (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-neutral-100 dark:border-neutral-800 text-neutral-400">
+                      <th className="py-3 px-4 font-bold">Image</th>
+                      <th className="py-3 px-4 font-bold">Product</th>
+                      <th className="py-3 px-4 font-bold">SKU</th>
+                      <th className="py-3 px-4 font-bold">Seller ID</th>
+                      <th className="py-3 px-4 font-bold">Stock</th>
+                      <th className="py-3 px-4 font-bold">Price</th>
+                      <th className="py-3 px-4 font-bold text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filtered.map((prod) => (
+                      <tr key={prod.id} className="border-b border-neutral-100 dark:border-neutral-800/60 hover:bg-neutral-50/50 dark:hover:bg-neutral-800/30">
+                        <td className="py-3 px-4">
+                          <img
+                            src={resolveImageUrl(prod.images?.[0], { kind: 'product', label: prod.name, category: prod.category })}
+                            alt={prod.name}
+                            referrerPolicy="no-referrer"
+                            onError={(e) => {
+                              const fallback = getFallbackImage({ kind: 'product', label: prod.name, category: prod.category });
+                              if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback;
+                            }}
+                            className="h-10 w-10 rounded object-cover bg-neutral-100 dark:bg-neutral-800"
+                          />
+                        </td>
+                        <td className="py-3 px-4">
+                          <div className="font-bold text-neutral-900 dark:text-neutral-100">{prod.name}</div>
+                          <div className="text-[10px] text-neutral-400 capitalize">{prod.category}</div>
+                        </td>
+                        <td className="py-3 px-4 font-mono uppercase text-neutral-500">{prod.sku}</td>
+                        <td className="py-3 px-4 font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
+                          {prod.sellerId || 'user_seller'}
+                        </td>
+                        <td className="py-3 px-4">
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${prod.stock <= 15 ? 'bg-red-50 text-red-500 dark:bg-red-950/30' : 'bg-green-50 text-green-600 dark:bg-green-950/20'}`}>
+                            {prod.stock} left
+                          </span>
+                        </td>
+                        <td className="py-3 px-4 font-mono font-bold">{formatPrice(prod.price)}</td>
+                        <td className="py-3 px-4 text-right">
+                          <button
+                            type="button"
+                            onClick={() => setProductPendingDelete(prod)}
+                            disabled={deletingProductId === prod.id}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 dark:bg-red-950/30 dark:hover:bg-red-950/50 text-red-600 dark:text-red-400 text-[11px] font-bold transition cursor-pointer disabled:opacity-40"
+                            title={`Delete ${prod.name}`}
+                          >
+                            {deletingProductId === prod.id ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <Trash2 className="h-3.5 w-3.5" />
+                            )}
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          })()}
+        </div>
+      ) : adminTab === 'growth' ? (
         <GrowthStrategyPanel
           analytics={analytics}
           onOpenQuickSync={() => setAdminTab('quicksync')}
@@ -834,6 +1097,61 @@ export const AdminDashboard: React.FC = () => {
         </div>
       )}
         </>
+      )}
+
+      {/* Delete Product Confirmation Modal */}
+      {productPendingDelete && (
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+          <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-6 rounded-2xl w-full max-w-md space-y-4 shadow-2xl">
+            <div className="flex items-start gap-3">
+              <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 shrink-0">
+                <Trash2 className="h-5 w-5" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-sm font-black text-neutral-900 dark:text-white">
+                  Delete Product Permanently?
+                </h3>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                  Remove{' '}
+                  <span className="font-bold text-neutral-900 dark:text-white">
+                    {productPendingDelete.name}
+                  </span>{' '}
+                  (SKU: <span className="font-mono">{productPendingDelete.sku}</span>, Seller:{' '}
+                  <span className="font-mono">{productPendingDelete.sellerId || 'user_seller'}</span>) from the marketplace catalog? This action cannot be undone.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setProductPendingDelete(null)}
+                disabled={deletingProductId === productPendingDelete.id}
+                className="px-4 py-2 border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 rounded-lg text-xs font-bold text-neutral-700 dark:text-neutral-300 cursor-pointer disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDeleteProduct(productPendingDelete)}
+                disabled={deletingProductId === productPendingDelete.id}
+                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                id="btn-confirm-admin-delete-product"
+              >
+                {deletingProductId === productPendingDelete.id ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    Deleting...
+                  </>
+                ) : (
+                  <>
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Delete Product
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

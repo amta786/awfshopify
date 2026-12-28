@@ -29,6 +29,8 @@ export const SellerDashboard: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBulkImportModalOpen, setIsBulkImportModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [productPendingDelete, setProductPendingDelete] = useState<Product | null>(null);
+  const [deletingProductId, setDeletingProductId] = useState<string | null>(null);
 
   // Video Call Readiness Presence State
   const [isReadyForCall, setIsReadyForCall] = useState<boolean>(true);
@@ -418,20 +420,42 @@ export const SellerDashboard: React.FC = () => {
     }
   };
 
-  const handleDeleteProduct = async (productId: string) => {
+  const handleDeleteProduct = async (product: Product) => {
+    if (!user || (user.role !== 'admin' && user.role !== 'seller')) {
+      showToast({ type: 'error', title: 'Forbidden', message: 'Only sellers and admins can delete products.' });
+      return;
+    }
+    setDeletingProductId(product.id);
     try {
-      const res = await fetch(`/api/products/${productId}`, {
+      const res = await fetch(`/api/products/${encodeURIComponent(product.id)}`, {
         method: 'DELETE'
       });
+      const data = await parseJsonOrNull<{ message?: string; success?: boolean }>(res);
       if (res.ok) {
-        showToast({ type: 'info', title: 'Product Removed', message: 'Product item was deleted from catalog.' });
+        setProducts((prev) => prev.filter((p) => p.id !== product.id));
+        setAllCatalogProducts((prev) => prev.filter((p) => p.id !== product.id));
+        setProductPendingDelete(null);
+        showToast({ type: 'success', title: 'Product Deleted', message: `"${product.name}" was removed from the catalog.` });
         loadSellerProducts();
         try { localStorage.setItem('eco_catalog_updated_at', String(Date.now())); } catch {}
         window.dispatchEvent(new Event('refresh-products'));
+      } else {
+        const msg =
+          data?.message ||
+          (res.status === 401
+            ? 'Please sign in to delete products.'
+            : res.status === 403
+              ? 'You do not have permission to delete this product.'
+              : res.status === 404
+                ? 'This product was already removed.'
+                : `Failed to delete product (${formatHttpStatus(res)}).`);
+        showToast({ type: 'error', title: 'Delete Failed', message: msg });
       }
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      showToast({ type: 'error', title: 'Error', message: 'Failed to delete product.' });
+      showToast({ type: 'error', title: 'Delete Failed', message: e?.message || 'Network error while deleting product.' });
+    } finally {
+      setDeletingProductId(null);
     }
   };
 
@@ -701,7 +725,10 @@ export const SellerDashboard: React.FC = () => {
                   </thead>
                   <tbody>
                     {displayedSellerCatalog.map((prod) => {
-                      const isOwnedByCurrentSeller = normalizeSellerId(prod.sellerId) === activeSellerId || user?.role === 'admin';
+                      const canManageProduct =
+                        user?.role === 'admin' ||
+                        (user?.role === 'seller' && normalizeSellerId(prod.sellerId) === activeSellerId);
+                      const isOwnedByCurrentSeller = canManageProduct;
                       return (
                       <tr key={prod.id} className="border-b border-neutral-100 dark:border-neutral-800/60 hover:bg-neutral-50/50">
                         <td className="py-3 px-4">
@@ -761,11 +788,18 @@ export const SellerDashboard: React.FC = () => {
                                 <Edit2 className="h-3.5 w-3.5" />
                               </button>
                               <button
-                                onClick={() => handleDeleteProduct(prod.id)}
-                                className="p-1.5 hover:bg-red-50 text-red-400 hover:text-red-600 rounded transition cursor-pointer"
+                                type="button"
+                                onClick={() => setProductPendingDelete(prod)}
+                                disabled={deletingProductId === prod.id}
+                                className="p-1.5 hover:bg-red-50 dark:hover:bg-red-950/30 text-red-500 hover:text-red-600 rounded transition cursor-pointer disabled:opacity-40"
                                 title="Delete product"
+                                aria-label={`Delete ${prod.name}`}
                               >
-                                <Trash2 className="h-3.5 w-3.5" />
+                                {deletingProductId === prod.id ? (
+                                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                ) : (
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                )}
                               </button>
                             </>
                           )}
@@ -1190,6 +1224,60 @@ export const SellerDashboard: React.FC = () => {
           window.dispatchEvent(new Event('refresh-products'));
         }}
       />
+
+      {/* Delete Product Confirmation Modal */}
+      {productPendingDelete && (
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+          <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-6 rounded-2xl w-full max-w-md space-y-4 shadow-2xl">
+            <div className="flex items-start gap-3">
+              <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 shrink-0">
+                <Trash2 className="h-5 w-5" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-sm font-black text-neutral-900 dark:text-white">
+                  Delete Product?
+                </h3>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                  Are you sure you want to permanently delete{' '}
+                  <span className="font-bold text-neutral-900 dark:text-white">
+                    {productPendingDelete.name}
+                  </span>{' '}
+                  (SKU: <span className="font-mono">{productPendingDelete.sku}</span>)? This action cannot be undone.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setProductPendingDelete(null)}
+                disabled={deletingProductId === productPendingDelete.id}
+                className="px-4 py-2 border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 rounded-lg text-xs font-bold text-neutral-700 dark:text-neutral-300 cursor-pointer disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDeleteProduct(productPendingDelete)}
+                disabled={deletingProductId === productPendingDelete.id}
+                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                id="btn-confirm-seller-delete-product"
+              >
+                {deletingProductId === productPendingDelete.id ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    Deleting...
+                  </>
+                ) : (
+                  <>
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Delete Product
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -138,8 +138,12 @@ export async function pushProducts(
       }
       result.processed++;
     } catch (err: any) {
+      const msg = String(err?.message || err);
+      if (/authentication failed|not installed|invalid_client|app_not_installed/i.test(msg)) {
+        throw err;
+      }
       result.failed++;
-      result.errors.push(`${p.name}: ${err?.message || err}`);
+      result.errors.push(`${p.name}: ${msg}`);
     }
   }
   return result;

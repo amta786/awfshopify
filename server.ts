@@ -2035,22 +2035,63 @@ Respond strictly in JSON format matching the schema.`;
   });
 
   app.delete('/api/products/:id', requireRole('seller', 'admin'), async (req: AuthedRequest, res) => {
-    if (!DatasheetService.getRecord('products', req.params.id)) {
-      await DatasheetService.syncProductsFromPostgreSQLIfNeeded(0, true);
+    try {
+      const productId = String(req.params.id || '').trim();
+      if (!productId) {
+        return res.status(400).json({ message: 'Product ID is required.' });
+      }
+
+      let existing = DatasheetService.getRecord('products', productId) as Product | null;
+      if (!existing) {
+        await DatasheetService.syncProductsFromPostgreSQLIfNeeded(0, true);
+        existing = DatasheetService.getRecord('products', productId) as Product | null;
+      }
+
+      if (!existing) {
+        return res.status(404).json({ message: 'Product not found.' });
+      }
+
+      const actor = req.authUser;
+      const normalizeOwner = (id?: string | null) => {
+        const raw = String(id || '').trim();
+        return !raw || raw === 'seller_1' ? 'user_seller' : raw;
+      };
+
+      if (!actor || (actor.role !== 'admin' && actor.role !== 'seller')) {
+        logAccessDenial(req, actor ? 403 : 401, 'Unauthorized product delete attempt', actor);
+        return res.status(actor ? 403 : 401).json({ message: 'Forbidden: only sellers and admins can delete products.' });
+      }
+
+      const actorSellerId = String(actor.sub || '').trim();
+      if (actor.role === 'seller' && (!actorSellerId || normalizeOwner(existing.sellerId) !== normalizeOwner(actorSellerId))) {
+        logAccessDenial(
+          req,
+          403,
+          `Seller ${actorSellerId || 'unknown'} attempted to delete foreign product ${productId} (owner: ${existing.sellerId || 'unknown'})`,
+          actor
+        );
+        return res.status(403).json({ message: 'Forbidden: sellers can only delete their own products.' });
+      }
+
+      const deleted = await DatasheetService.deleteRecordAsync('products', productId);
+      if (!deleted) {
+        return res.status(404).json({ message: 'Product not found.' });
+      }
+
+      const writeStatus = DatasheetService.getLastWriteStatus();
+      const dbMeta = getActiveDatabaseInfo();
+      if (shouldFailOnDbWriteError(writeStatus, dbMeta)) {
+        return res.status(503).json({
+          message: `Failed to delete product in PostgreSQL: ${formatDbSyncFailureHint(writeStatus, dbMeta)}`
+        });
+      }
+
+      broadcastCatalogUpdate('deleted', productId);
+      res.json({ message: 'Product deleted successfully', success: true, id: productId });
+    } catch (err: any) {
+      console.error('Error deleting product:', err);
+      res.status(500).json({ message: err?.message || 'Failed to delete product.' });
     }
-    const deleted = await DatasheetService.deleteRecordAsync('products', req.params.id);
-    if (!deleted) {
-      return res.status(404).json({ message: 'Product not found' });
-    }
-    const writeStatus = DatasheetService.getLastWriteStatus();
-    const dbMeta = getActiveDatabaseInfo();
-    if (shouldFailOnDbWriteError(writeStatus, dbMeta)) {
-      return res.status(503).json({
-        message: `Failed to delete product in PostgreSQL: ${formatDbSyncFailureHint(writeStatus, dbMeta)}`
-      });
-    }
-    broadcastCatalogUpdate('deleted', req.params.id);
-    res.json({ message: 'Product deleted successfully', success: true });
   });
 
   // --- AWS S3 & PRODUCT MEDIA ENDPOINTS ---

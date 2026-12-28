@@ -49,7 +49,10 @@ export const ProductDetails: React.FC = () => {
 
   const productSellerId = normalizeSellerId(product?.sellerId || 'user_seller');
   const isProductOwner = Boolean(user?.id && normalizeSellerId(user.id) === productSellerId);
+  const canDeleteProduct = Boolean(user && (user.role === 'admin' || (user.role === 'seller' && isProductOwner)));
   const isNonBuyerRole = Boolean(user && (user.role === 'seller' || user.role === 'admin'));
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [isDeletingProduct, setIsDeletingProduct] = useState(false);
   const customerActorId =
     user?.id || (typeof window !== 'undefined' ? localStorage.getItem('eco_guest_customer_id') || '' : '');
 
@@ -504,6 +507,45 @@ export const ProductDetails: React.FC = () => {
     addToCart(product.id, selectedVariants, quantity, undefined, product);
   };
 
+  const handleDeleteCurrentProduct = async () => {
+    if (!product || !canDeleteProduct) {
+      showToast({ type: 'error', title: 'Forbidden', message: 'Only the owning seller or an admin can delete this product.' });
+      return;
+    }
+    setIsDeletingProduct(true);
+    try {
+      const res = await fetch(`/api/products/${encodeURIComponent(product.id)}`, {
+        method: 'DELETE',
+      });
+      const data = await parseJsonOrNull<{ message?: string; success?: boolean }>(res);
+      if (res.ok) {
+        setIsDeleteConfirmOpen(false);
+        showToast({
+          type: 'success',
+          title: 'Product Deleted',
+          message: `"${product.name}" was removed from the catalog.`,
+        });
+        try { localStorage.setItem('eco_catalog_updated_at', String(Date.now())); } catch {}
+        window.dispatchEvent(new Event('refresh-products'));
+        setView('products');
+      } else {
+        showToast({
+          type: 'error',
+          title: 'Delete Failed',
+          message: data?.message || `Failed to delete product (HTTP ${res.status}).`,
+        });
+      }
+    } catch (e: any) {
+      showToast({
+        type: 'error',
+        title: 'Delete Failed',
+        message: e?.message || 'Network error while deleting product.',
+      });
+    } finally {
+      setIsDeletingProduct(false);
+    }
+  };
+
   const handleLikeReview = async (reviewId: string) => {
     try {
       const res = await fetch(`/api/reviews/${reviewId}/like`, { method: 'POST' });
@@ -944,6 +986,20 @@ export const ProductDetails: React.FC = () => {
                 >
                   <Share2 className="h-5 w-5" />
                 </button>
+
+                {/* Role-gated Delete Button (Owning Seller & Admin only) */}
+                {canDeleteProduct && (
+                  <button
+                    type="button"
+                    onClick={() => setIsDeleteConfirmOpen(true)}
+                    className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-950/50 transition cursor-pointer"
+                    title="Delete product from catalog"
+                    aria-label="Delete product"
+                    id="btn-delete-product-details"
+                  >
+                    <Trash2 className="h-5 w-5" />
+                  </button>
+                )}
               </div>
 
               {productRecordings.length > 0 && customerActorId && (
@@ -1772,6 +1828,47 @@ export const ProductDetails: React.FC = () => {
           >
             <X className="w-4 h-4" />
           </button>
+        </div>
+      )}
+      {/* Delete Product Confirmation Modal */}
+      {isDeleteConfirmOpen && (
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+          <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-6 rounded-2xl w-full max-w-md space-y-4 shadow-2xl">
+            <div className="flex items-start gap-3">
+              <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 shrink-0">
+                <Trash2 className="h-5 w-5" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-sm font-black text-neutral-900 dark:text-white">
+                  Delete Product?
+                </h3>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                  Are you sure you want to permanently delete{' '}
+                  <span className="font-bold text-neutral-900 dark:text-white">{product.name}</span>?
+                  This action cannot be undone.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setIsDeleteConfirmOpen(false)}
+                disabled={isDeletingProduct}
+                className="px-4 py-2 border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 rounded-lg text-xs font-bold text-neutral-700 dark:text-neutral-300 cursor-pointer disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleDeleteCurrentProduct}
+                disabled={isDeletingProduct}
+                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                id="btn-confirm-details-delete-product"
+              >
+                {isDeletingProduct ? 'Deleting...' : 'Delete Product'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

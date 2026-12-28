@@ -87,16 +87,52 @@ function assertWritten() {
 export function createQuickSyncRouter(onCatalogChange: (action: 'created' | 'stock-updated', id: string) => void) {
   const router = express.Router();
 
+  const getMissingEnv = (platform: string): string[] => {
+    const has = (k: string) => Boolean((process.env[k] || '').trim());
+    if (platform === 'shopify') {
+      const missing: string[] = [];
+      const domain = (process.env.SHOPIFY_STORE_DOMAIN || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      if (!/^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(domain)) {
+        missing.push(domain ? 'SHOPIFY_STORE_DOMAIN (must end with .myshopify.com)' : 'SHOPIFY_STORE_DOMAIN');
+      }
+      if (!has('SHOPIFY_ACCESS_TOKEN') && !(has('SHOPIFY_CLIENT_ID') && has('SHOPIFY_CLIENT_SECRET'))) {
+        missing.push('SHOPIFY_ACCESS_TOKEN (or SHOPIFY_CLIENT_ID + SHOPIFY_CLIENT_SECRET)');
+      }
+      return missing;
+    }
+    if (platform === 'woocommerce') {
+      const missing: string[] = [];
+      const url = (process.env.WOOCOMMERCE_URL || '').trim();
+      if (!/^https:\/\//.test(url)) {
+        missing.push(url ? 'WOOCOMMERCE_URL (must start with https://)' : 'WOOCOMMERCE_URL');
+      }
+      if (!has('WOOCOMMERCE_CONSUMER_KEY')) missing.push('WOOCOMMERCE_CONSUMER_KEY');
+      if (!has('WOOCOMMERCE_CONSUMER_SECRET')) missing.push('WOOCOMMERCE_CONSUMER_SECRET');
+      return missing;
+    }
+    if (platform === 'amazon') {
+      return ['AMAZON_SELLER_ID', 'AMAZON_LWA_CLIENT_ID', 'AMAZON_LWA_CLIENT_SECRET', 'AMAZON_REFRESH_TOKEN'].filter((k) => !has(k));
+    }
+    if (platform === 'flipkart') {
+      return ['FLIPKART_APP_ID', 'FLIPKART_APP_SECRET'].filter((k) => !has(k));
+    }
+    return [];
+  };
+
   router.get('/status', (_req, res) => {
     res.setHeader('X-QuickSync-Db', isDatabaseConfigured() ? 'configured' : 'unconfigured');
     res.json(
-      Object.entries(channels).map(([platform, c]) => ({
-        platform,
-        label: c.label,
-        configured: c.config().configured,
-        canCreate: Boolean(c.api.createProduct),
-        pricesEnabled: c.rules().priceRate !== null,
-      }))
+      Object.entries(channels).map(([platform, c]) => {
+        const configured = c.config().configured;
+        return {
+          platform,
+          label: c.label,
+          configured,
+          canCreate: Boolean(c.api.createProduct),
+          pricesEnabled: c.rules().priceRate !== null,
+          missingEnv: configured ? [] : getMissingEnv(platform),
+        };
+      })
     );
   });
 

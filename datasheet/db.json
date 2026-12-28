@@ -484,28 +484,28 @@
       "createdAt": "2026-07-14T02:18:59.946Z"
     },
     {
-      "id": "prod_golzo5a71",
-      "name": "sasasasa",
-      "description": "wewewewew",
+      "id": "prod_xr04g2ars",
+      "name": "hjhjh",
+      "description": "best",
       "images": [
-        "/api/media/file/med_1796908943408_buvb2"
+        "/api/media/file/med_1797605100747_c3cyc"
       ],
       "price": 12,
       "discount": 0,
       "category": "Electronics",
-      "brand": "jhjhg",
-      "sku": "APX-919",
-      "stock": 8,
+      "brand": "hjhjh",
+      "sku": "APX-907",
+      "stock": 2,
       "rating": 4.5,
       "reviewsCount": 0,
       "tags": [
         "electronics",
-        "jhjhg"
+        "hjhjh"
       ],
       "specifications": {
         "Origin": "Imported",
-        "Model SKU": "APX-919",
-        "Brand Manufacturer": "jhjhg"
+        "Model SKU": "APX-907",
+        "Brand Manufacturer": "hjhjh"
       },
       "variants": [
         {
@@ -522,102 +522,8 @@
         "returnPolicy": "30-day default seller warranty.",
         "cost": 0
       },
-      "sellerId": "user_seller",
-      "createdAt": "2026-12-10T13:22:43.936Z"
-    },
-    {
-      "id": "prod_anc_headphones",
-      "name": "SonicWave Elite ANC Headphones",
-      "description": "Experience professional-grade hybrid active noise cancelling with 40-hour battery life, high-res audio certification, and plush memory foam earcups for ultimate long-session comfort.",
-      "images": [
-        "/images/anc-headphones.jpg",
-        "/images/anc-headphones.jpg",
-        "/images/hero-audio-banner.jpg"
-      ],
-      "price": 199.99,
-      "discount": 15,
-      "category": "Electronics",
-      "brand": "SonicWave",
-      "sku": "SW-ANC-09X",
-      "stock": 41,
-      "rating": 4.8,
-      "reviewsCount": 3,
-      "tags": [
-        "headphones",
-        "noise cancelling",
-        "anc",
-        "wireless",
-        "audio"
-      ],
-      "specifications": {
-        "Driver Unit": "40mm Dynamic Drivers",
-        "Frequency Response": "20Hz - 40kHz",
-        "Connectivity": "Bluetooth 5.2 / 3.5mm Jack",
-        "Battery Life": "Up to 40 Hours (ANC On)",
-        "Water Resistance": "IPX4 Splash Resistant"
-      },
-      "variants": [
-        {
-          "name": "Color",
-          "options": [
-            "Matte Black",
-            "Carbon Gray",
-            "Nordic Silver"
-          ]
-        }
-      ],
-      "shippingInfo": {
-        "weight": 0.35,
-        "dimensions": "20 x 18 x 8 cm",
-        "estimatedDays": "2-4 Business Days",
-        "returnPolicy": "30-day hassle-free return policy.",
-        "cost": 0
-      },
-      "sellerId": "user_seller",
-      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      "createdAt": "2026-07-14T02:18:59.937Z"
-    },
-    {
-      "id": "prod_6ejdl2ihl",
-      "name": "uuyuyuy",
-      "description": "No description provided.",
-      "images": [
-        "/api/media/file/med_1796958421153_dpo7h"
-      ],
-      "price": 76,
-      "discount": 0,
-      "category": "Electronics",
-      "brand": "jiihih",
-      "sku": "APX-897",
-      "stock": 6,
-      "rating": 4.5,
-      "reviewsCount": 0,
-      "tags": [
-        "electronics",
-        "jiihih"
-      ],
-      "specifications": {
-        "Origin": "Imported",
-        "Model SKU": "APX-897",
-        "Brand Manufacturer": "jiihih"
-      },
-      "variants": [
-        {
-          "name": "Model Options",
-          "options": [
-            "Standard Edition"
-          ]
-        }
-      ],
-      "shippingInfo": {
-        "weight": 0.5,
-        "dimensions": "15 x 15 x 15 cm",
-        "estimatedDays": "3-5 Business Days",
-        "returnPolicy": "30-day default seller warranty.",
-        "cost": 0
-      },
-      "sellerId": "user_seller",
-      "createdAt": "2026-12-11T03:07:34.801Z"
+      "sellerId": "user_7df01157ed2c",
+      "createdAt": "2026-12-18T14:45:18.202Z"
     },
     {
       "id": "prod_uq0iq5a7u",
@@ -631,7 +537,7 @@
       "category": "Electronics",
       "brand": "hygygyg",
       "sku": "APX-441",
-      "stock": 9,
+      "stock": 7,
       "rating": 4.5,
       "reviewsCount": 0,
       "tags": [
@@ -673,7 +579,7 @@
       "category": "Electronics",
       "brand": "jhjhjhj",
       "sku": "APX-940",
-      "stock": 10,
+      "stock": 9,
       "rating": 4.5,
       "reviewsCount": 0,
       "tags": [
@@ -704,6 +610,48 @@
       "createdAt": "2026-12-19T18:34:28.907Z"
     },
     {
+      "id": "prod_golzo5a71",
+      "name": "sasasasa",
+      "description": "wewewewew",
+      "images": [
+        "/api/media/file/med_1796908943408_buvb2"
+      ],
+      "price": 12,
+      "discount": 0,
+      "category": "Electronics",
+      "brand": "jhjhg",
+      "sku": "APX-919",
+      "stock": 7,
+      "rating": 4.5,
+      "reviewsCount": 0,
+      "tags": [
+        "electronics",
+        "jhjhg"
+      ],
+      "specifications": {
+        "Origin": "Imported",
+        "Model SKU": "APX-919",
+        "Brand Manufacturer": "jhjhg"
+      },
+      "variants": [
+        {
+          "name": "Model Options",
+          "options": [
+            "Standard Edition"
+          ]
+        }
+      ],
+      "shippingInfo": {
+        "weight": 0.5,
+        "dimensions": "15 x 15 x 15 cm",
+        "estimatedDays": "3-5 Business Days",
+        "returnPolicy": "30-day default seller warranty.",
+        "cost": 0
+      },
+      "sellerId": "user_seller",
+      "createdAt": "2026-12-10T13:22:43.936Z"
+    },
+    {
       "id": "prod_f2z72rdro",
       "name": "yuyuyy",
       "description": "No description provided.",
@@ -715,7 +663,7 @@
       "category": "Electronics",
       "brand": "yththt",
       "sku": "APX-527",
-      "stock": 10,
+      "stock": 9,
       "rating": 4.5,
       "reviewsCount": 0,
       "tags": [
@@ -746,28 +694,28 @@
       "createdAt": "2026-12-20T19:09:42.459Z"
     },
     {
-      "id": "prod_xr04g2ars",
-      "name": "hjhjh",
-      "description": "best",
+      "id": "prod_6ejdl2ihl",
+      "name": "uuyuyuy",
+      "description": "No description provided.",
       "images": [
-        "/api/media/file/med_1797605100747_c3cyc"
+        "/api/media/file/med_1796958421153_dpo7h"
       ],
-      "price": 12,
+      "price": 76,
       "discount": 0,
       "category": "Electronics",
-      "brand": "hjhjh",
-      "sku": "APX-907",
-      "stock": 6,
+      "brand": "jiihih",
+      "sku": "APX-897",
+      "stock": 5,
       "rating": 4.5,
       "reviewsCount": 0,
       "tags": [
         "electronics",
-        "hjhjh"
+        "jiihih"
       ],
       "specifications": {
         "Origin": "Imported",
-        "Model SKU": "APX-907",
-        "Brand Manufacturer": "hjhjh"
+        "Model SKU": "APX-897",
+        "Brand Manufacturer": "jiihih"
       },
       "variants": [
         {
@@ -784,8 +732,60 @@
         "returnPolicy": "30-day default seller warranty.",
         "cost": 0
       },
-      "sellerId": "user_7df01157ed2c",
-      "createdAt": "2026-12-18T14:45:18.202Z"
+      "sellerId": "user_seller",
+      "createdAt": "2026-12-11T03:07:34.801Z"
+    },
+    {
+      "id": "prod_anc_headphones",
+      "name": "SonicWave Elite ANC Headphones",
+      "description": "Experience professional-grade hybrid active noise cancelling with 40-hour battery life, high-res audio certification, and plush memory foam earcups for ultimate long-session comfort.",
+      "images": [
+        "/images/anc-headphones.jpg",
+        "/images/anc-headphones.jpg",
+        "/images/hero-audio-banner.jpg"
+      ],
+      "price": 199.99,
+      "discount": 15,
+      "category": "Electronics",
+      "brand": "SonicWave",
+      "sku": "SW-ANC-09X",
+      "stock": 40,
+      "rating": 4.8,
+      "reviewsCount": 3,
+      "tags": [
+        "headphones",
+        "noise cancelling",
+        "anc",
+        "wireless",
+        "audio"
+      ],
+      "specifications": {
+        "Driver Unit": "40mm Dynamic Drivers",
+        "Frequency Response": "20Hz - 40kHz",
+        "Connectivity": "Bluetooth 5.2 / 3.5mm Jack",
+        "Battery Life": "Up to 40 Hours (ANC On)",
+        "Water Resistance": "IPX4 Splash Resistant"
+      },
+      "variants": [
+        {
+          "name": "Color",
+          "options": [
+            "Matte Black",
+            "Carbon Gray",
+            "Nordic Silver"
+          ]
+        }
+      ],
+      "shippingInfo": {
+        "weight": 0.35,
+        "dimensions": "20 x 18 x 8 cm",
+        "estimatedDays": "2-4 Business Days",
+        "returnPolicy": "30-day hassle-free return policy.",
+        "cost": 0
+      },
+      "sellerId": "user_seller",
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "createdAt": "2026-07-14T02:18:59.937Z"
     }
   ],
   "categories": [
@@ -887,17 +887,30 @@
       "loyaltyTier": "Bronze"
     },
     {
-      "id": "user_7df01157ed2c",
-      "name": "Awf Store12",
-      "email": "customer4567123@ecommerce.com",
-      "password": "$2a$10$VLptfzVvHZTiJLkV0HgIbu9u2l6Oz6NJ/LBgo/8DFY6xoLVWGtWWe",
-      "role": "seller",
-      "avatar": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%20120'%3E%3Crect%20width%3D'120'%20height%3D'120'%20rx%3D'60'%20fill%3D'%2318181b'%2F%3E%3Ctext%20x%3D'60'%20y%3D'68'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'40'%20font-weight%3D'700'%20fill%3D'%23fff'%3EAW%3C%2Ftext%3E%3C%2Fsvg%3E",
-      "addresses": [],
-      "createdAt": "2026-12-18T05:29:14.254Z",
-      "totalSpent": 112,
-      "totalEarned": 21.6,
-      "loyaltyTier": "Silver"
+      "id": "user_admin",
+      "name": "Admin User",
+      "email": "admin@ecommerce.com",
+      "password": "scrypt$9ee8853f9c35cbf99e35b947b141bd43$4723615e8fa13cf0b329085a5793c7cf6e552def1b712caf896f10e70bd67e24aef1563c0cd032897e651707a2ec733736771ae541ac77fe5a6b3c7e7dd364d8",
+      "role": "admin",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=60",
+      "phone": "+1 (555) 019-2831",
+      "addresses": [
+        {
+          "id": "addr_admin_hq",
+          "name": "HQ Operations Office",
+          "street": "100 Innovation Way, Suite 400",
+          "city": "San Francisco",
+          "state": "CA",
+          "postalCode": "94107",
+          "country": "United States",
+          "phone": "+1 (555) 019-2831",
+          "type": "shipping"
+        }
+      ],
+      "createdAt": "2026-07-11T05:43:15.721Z",
+      "totalSpent": 0,
+      "totalEarned": 0,
+      "loyaltyTier": "Bronze"
     },
     {
       "id": "user_ik9e89g68",
@@ -991,10 +1004,23 @@
       "loyaltyTier": "Bronze"
     },
     {
+      "id": "user_e5b8adf64f34",
+      "name": "hjhjh",
+      "email": "customeriuiuiuuiu@ecommerce.com",
+      "password": "$2a$10$xl5AnTUtTJpSIUrA7p5EVefeAB8vuKluUOfD.r.0FJY8QabFFJex6",
+      "role": "customer",
+      "avatar": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%20120'%3E%3Crect%20width%3D'120'%20height%3D'120'%20rx%3D'60'%20fill%3D'%2318181b'%2F%3E%3Ctext%20x%3D'60'%20y%3D'68'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'40'%20font-weight%3D'700'%20fill%3D'%23fff'%3EAW%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "addresses": [],
+      "createdAt": "2026-12-21T18:28:26.550Z",
+      "totalSpent": 0,
+      "totalEarned": 0,
+      "loyaltyTier": "Bronze"
+    },
+    {
       "id": "user_customer",
       "name": "Jane Doe",
       "email": "customer@ecommerce.com",
-      "password": "$2a$10$XSdnULd9DWoToZKAW6j.yOVKyzuC16oxSEcq61Jqh77L6Ig.fCCQu",
+      "password": "scrypt$36a3a51b505644aa4c3c961ed2b86ce6$bdb5ec721fcfa72a795aea4320055fdde1d876b4ad6440f8f88185f78e5425d18680cdd96af791d520c88ae380f075fa40519898b9940b9d6b59b30b4837dd0d",
       "role": "customer",
       "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=60",
       "phone": "+1 (555) 123-4567",
@@ -1017,27 +1043,40 @@
       "loyaltyTier": "Platinum"
     },
     {
-      "id": "user_admin",
-      "name": "Admin User",
-      "email": "admin@ecommerce.com",
-      "password": "admin123",
-      "role": "admin",
-      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=60",
-      "phone": "+1 (555) 019-2831",
-      "addresses": [
-        {
-          "id": "addr_admin_hq",
-          "name": "HQ Operations Office",
-          "street": "100 Innovation Way, Suite 400",
-          "city": "San Francisco",
-          "state": "CA",
-          "postalCode": "94107",
-          "country": "United States",
-          "phone": "+1 (555) 019-2831",
-          "type": "shipping"
-        }
-      ],
-      "createdAt": "2026-07-11T05:43:15.721Z",
+      "id": "user_7df01157ed2c",
+      "name": "Awf Store12",
+      "email": "customer4567123@ecommerce.com",
+      "password": "$2a$10$VLptfzVvHZTiJLkV0HgIbu9u2l6Oz6NJ/LBgo/8DFY6xoLVWGtWWe",
+      "role": "seller",
+      "avatar": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%20120'%3E%3Crect%20width%3D'120'%20height%3D'120'%20rx%3D'60'%20fill%3D'%2318181b'%2F%3E%3Ctext%20x%3D'60'%20y%3D'68'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'40'%20font-weight%3D'700'%20fill%3D'%23fff'%3EAW%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "addresses": [],
+      "createdAt": "2026-12-18T05:29:14.254Z",
+      "totalSpent": 112,
+      "totalEarned": 32.4,
+      "loyaltyTier": "Silver"
+    },
+    {
+      "id": "user_63db35f1070a",
+      "name": "Malik",
+      "email": "smalikbasha111@gmail.com",
+      "password": "$2a$10$8S4d97W2.wRAIfKs9rW3JOEf.hqbc/j4J8IT8nlFYix4L1IygJ0ge",
+      "role": "customer",
+      "avatar": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%20120'%3E%3Crect%20width%3D'120'%20height%3D'120'%20rx%3D'60'%20fill%3D'%2318181b'%2F%3E%3Ctext%20x%3D'60'%20y%3D'68'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'40'%20font-weight%3D'700'%20fill%3D'%23fff'%3EAW%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "addresses": [],
+      "createdAt": "2026-12-22T10:41:45.497Z",
+      "totalSpent": 0,
+      "totalEarned": 0,
+      "loyaltyTier": "Bronze"
+    },
+    {
+      "id": "user_y7jzbyx42",
+      "name": "Amar  u",
+      "email": "customer122@ecommerce.com",
+      "password": "scrypt$5c1e2c675a1e124769b6494dfeb7394e$b165f11037c75fad9a8f3805775f0e552a0a158bad9350e30564a236d8a8c6b2cddb68f2af97674e54f03a884a3ee7b06de84951d946071440da9215ef6cf8d1",
+      "role": "customer",
+      "avatar": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%20120'%3E%3Crect%20width%3D'120'%20height%3D'120'%20rx%3D'60'%20fill%3D'%2318181b'%2F%3E%3Ctext%20x%3D'60'%20y%3D'68'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'40'%20font-weight%3D'700'%20fill%3D'%23fff'%3EAW%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "addresses": [],
+      "createdAt": "2026-12-23T08:52:25.660Z",
       "totalSpent": 0,
       "totalEarned": 0,
       "loyaltyTier": "Bronze"
@@ -1046,7 +1085,7 @@
       "id": "user_seller",
       "name": "AWF Merchant Co.",
       "email": "seller@ecommerce.com",
-      "password": "$2a$10$nCXgemDcR3fdvyG0/taltexC5o4ibian2p46MQ3hJlLAOwHFKXJBq",
+      "password": "scrypt$939753ec944e8144a2c73a71505b2b84$0a3b67509c623739eb2039a41179778b4f1e8433ba2abb0d397145a8fd3699ebf47e6026e5205e836c239dcb9aac9037ad738cca91c9dcb17912c9bb54ae7025",
       "role": "seller",
       "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60",
       "phone": "+1 (555) 041-9988",
@@ -1064,8 +1103,8 @@
         }
       ],
       "createdAt": "2026-07-11T05:43:15.721Z",
-      "totalSpent": 287.99,
-      "totalEarned": 3165.21,
+      "totalSpent": 334.99,
+      "totalEarned": 3198.81,
       "loyaltyTier": "Silver"
     }
   ],
@@ -1140,6 +1179,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T11:09:46.377Z"
     },
     {
@@ -1212,6 +1256,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T10:13:27.395Z"
     },
     {
@@ -1284,6 +1333,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T09:02:24.635Z"
     },
     {
@@ -1356,6 +1410,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T08:43:00.278Z"
     },
     {
@@ -1428,6 +1487,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T08:10:24.964Z"
     },
     {
@@ -1500,6 +1564,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T08:08:06.766Z"
     },
     {
@@ -1572,6 +1641,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T07:25:14.141Z"
     },
     {
@@ -1644,6 +1718,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T07:11:26.475Z"
     },
     {
@@ -1716,6 +1795,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T05:17:27.273Z"
     },
     {
@@ -1788,6 +1872,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T05:01:35.667Z"
     },
     {
@@ -1860,6 +1949,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T04:36:29.756Z"
     },
     {
@@ -1932,6 +2026,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T02:49:57.304Z"
     },
     {
@@ -2004,6 +2103,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-09T02:05:29.347Z"
     },
     {
@@ -2086,6 +2190,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-08T12:10:01.219Z"
     },
     {
@@ -2154,6 +2263,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-07T02:31:40.348Z"
     },
     {
@@ -2222,6 +2336,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-07T02:26:51.618Z"
     },
     {
@@ -2310,6 +2429,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-07T02:13:44.184Z"
     },
     {
@@ -2358,6 +2482,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-01T15:03:13.806Z"
     },
     {
@@ -2426,6 +2555,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-01T14:57:37.370Z"
     },
     {
@@ -2486,6 +2620,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-11-27T18:17:11.849Z"
     },
     {
@@ -2558,6 +2697,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-12T06:55:43.575Z"
     },
     {
@@ -2630,6 +2774,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-12T06:57:39.875Z"
     },
     {
@@ -2702,6 +2851,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-12T08:11:53.812Z"
     },
     {
@@ -2774,6 +2928,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-18T05:34:00.514Z"
     },
     {
@@ -2846,6 +3005,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-16T16:03:05.236Z"
     },
     {
@@ -2938,6 +3102,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-18T09:39:54.859Z"
     },
     {
@@ -3020,6 +3189,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-18T10:24:01.522Z"
     },
     {
@@ -3100,6 +3274,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-18T14:16:26.916Z"
     },
     {
@@ -3172,6 +3351,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-18T14:37:16.645Z"
     },
     {
@@ -3254,6 +3438,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-18T14:40:36.496Z"
     },
     {
@@ -3326,6 +3515,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-20T11:47:06.022Z"
     },
     {
@@ -3398,6 +3592,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-18T14:51:29.401Z"
     },
     {
@@ -3462,6 +3661,11 @@
           "description": "COD order confirmed. Stock reserved and scheduled for SHIPROCKET dispatch to PIN 500089."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-20T13:55:21.894Z"
     },
     {
@@ -3532,6 +3736,11 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-20T12:47:31.746Z"
     },
     {
@@ -3604,7 +3813,234 @@
           "description": "Order created, item stock deducted and awaiting payment verification."
         }
       ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
       "createdAt": "2026-12-20T19:02:26.011Z"
+    },
+    {
+      "id": "orde_ik6wd5a69",
+      "userId": "user_customer",
+      "currency": "INR",
+      "items": [
+        {
+          "productId": "prod_6ejdl2ihl",
+          "name": "uuyuyuy",
+          "price": 76,
+          "quantity": 1,
+          "variant": {
+            "Model Options": "Standard Edition"
+          },
+          "image": "/api/media/file/med_1796958421153_dpo7h"
+        },
+        {
+          "productId": "prod_xr04g2ars",
+          "name": "hjhjh",
+          "price": 12,
+          "quantity": 3,
+          "variant": {
+            "Model Options": "Standard Edition"
+          },
+          "image": "/api/media/file/med_1797605100747_c3cyc"
+        },
+        {
+          "productId": "prod_uq0iq5a7u",
+          "name": "hyyygygyg",
+          "price": 12,
+          "quantity": 1,
+          "variant": {
+            "Model Options": "Standard Edition"
+          },
+          "image": "/api/media/file/med_1796959663758_3ae5n"
+        },
+        {
+          "productId": "prod_yfz9lemab",
+          "name": "hjhjhjh",
+          "price": 21,
+          "quantity": 1,
+          "variant": {
+            "Model Options": "Standard Edition"
+          },
+          "image": "/api/media/file/med_1797705250453_j3p9j"
+        },
+        {
+          "productId": "prod_golzo5a71",
+          "name": "sasasasa",
+          "price": 12,
+          "quantity": 1,
+          "variant": {
+            "Model Options": "Standard Edition"
+          },
+          "image": "/api/media/file/med_1796908943408_buvb2"
+        },
+        {
+          "productId": "prod_anc_headphones",
+          "name": "SonicWave Elite ANC Headphones",
+          "price": 169.9915,
+          "quantity": 1,
+          "variant": {},
+          "image": "/images/anc-headphones.jpg"
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_customer_home",
+        "name": "Jane Doe (Home)",
+        "street": "742 Evergreen Terrace",
+        "city": "Springfield",
+        "state": "IL",
+        "postalCode": "62704",
+        "country": "United States",
+        "phone": "+1 (555) 123-4567",
+        "type": "shipping"
+      },
+      "billingAddress": {
+        "id": "addr_customer_home",
+        "name": "Jane Doe (Home)",
+        "street": "742 Evergreen Terrace",
+        "city": "Springfield",
+        "state": "IL",
+        "postalCode": "62704",
+        "country": "United States",
+        "phone": "+1 (555) 123-4567",
+        "type": "shipping"
+      },
+      "paymentMethod": "Razorpay UPI/Card",
+      "paymentStatus": "pending",
+      "orderStatus": "processing",
+      "couponApplied": null,
+      "discountAmount": 0,
+      "taxAmount": 27.7942775,
+      "shippingCost": 0,
+      "totalAmount": 354.7857775,
+      "stockDeducted": true,
+      "gatewayOrderId": "order_UFMMMHVMNozdIs",
+      "paymentMode": "live",
+      "shippingCarrier": "usps",
+      "shippingService": "ground_advantage",
+      "shippingLabelUrl": null,
+      "shippingTrackUrl": null,
+      "enviaShipmentId": null,
+      "trackingNumber": null,
+      "trackingCarrier": "usps",
+      "trackingHistory": [
+        {
+          "status": "Processing",
+          "date": "2026-12-23T04:40:43.005Z",
+          "description": "Order created, item stock deducted and awaiting payment verification.",
+          "meta": {
+            "deliveryOtp": "100821",
+            "deliveryOtpVerified": false,
+            "subscriptionId": null,
+            "courierSelectionStrategy": "BALANCED"
+          }
+        }
+      ],
+      "deliveryOtp": "100821",
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "courierSelectionStrategy": "BALANCED",
+      "reversePickup": null,
+      "createdAt": "2026-12-23T04:40:43.005Z"
+    },
+    {
+      "id": "orde_2446u3vyr",
+      "userId": "user_seller",
+      "currency": "USD",
+      "items": [
+        {
+          "productId": "prod_uq0iq5a7u",
+          "name": "hyyygygyg",
+          "price": 12,
+          "quantity": 1,
+          "variant": {
+            "Model Options": "Standard Edition"
+          },
+          "image": "/api/media/file/med_1796959663758_3ae5n"
+        },
+        {
+          "productId": "prod_xr04g2ars",
+          "name": "hjhjh",
+          "price": 12,
+          "quantity": 1,
+          "variant": {
+            "Model Options": "Standard Edition"
+          },
+          "image": "/api/media/file/med_1797605100747_c3cyc"
+        },
+        {
+          "productId": "prod_f2z72rdro",
+          "name": "yuyuyy",
+          "price": 23,
+          "quantity": 1,
+          "variant": {
+            "Model Options": "Standard Edition"
+          },
+          "image": "/api/media/file/med_1797793776760_dpjze"
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_seller_wh",
+        "name": "East Coast Distribution Center",
+        "street": "450 Logistics Blvd",
+        "city": "Newark",
+        "state": "NJ",
+        "postalCode": "07101",
+        "country": "United States",
+        "phone": "+1 (555) 041-9988",
+        "type": "shipping"
+      },
+      "billingAddress": {
+        "id": "addr_seller_wh",
+        "name": "East Coast Distribution Center",
+        "street": "450 Logistics Blvd",
+        "city": "Newark",
+        "state": "NJ",
+        "postalCode": "07101",
+        "country": "United States",
+        "phone": "+1 (555) 041-9988",
+        "type": "shipping"
+      },
+      "paymentMethod": "Razorpay UPI/Card",
+      "paymentStatus": "paid",
+      "orderStatus": "processing",
+      "couponApplied": null,
+      "discountAmount": 0,
+      "taxAmount": 3.995,
+      "shippingCost": 8.29,
+      "totalAmount": 59.285,
+      "stockDeducted": true,
+      "gatewayOrderId": "order_UF3seDFm2WLRqh",
+      "paymentMode": "live",
+      "transactionId": "order_UF3seDFm2WLRqh",
+      "shippingCarrier": "usps",
+      "shippingService": "ground_advantage",
+      "shippingLabelUrl": null,
+      "shippingTrackUrl": "https://ship.envia.com/tracking?tracking=ENV-USP-49995728",
+      "enviaShipmentId": "env_ship_0kyxy6fe",
+      "trackingNumber": "ENV-USP-49995728",
+      "trackingCarrier": "USPS (Envia)",
+      "trackingHistory": [
+        {
+          "status": "Payment Verified",
+          "date": "2026-12-22T10:36:08.024Z",
+          "description": "Payment successfully captured. Envia shipment #ENV-USP-49995728 prepared (USPS (Envia)).",
+          "trackUrl": "https://ship.envia.com/tracking?tracking=ENV-USP-49995728"
+        },
+        {
+          "status": "Processing",
+          "date": "2026-12-22T10:36:06.020Z",
+          "description": "Order created, item stock deducted and awaiting payment verification."
+        }
+      ],
+      "deliveryOtp": null,
+      "deliveryOtpVerified": false,
+      "deliveryOtpVerifiedAt": null,
+      "subscriptionId": null,
+      "reversePickup": null,
+      "createdAt": "2026-12-22T10:36:06.020Z"
     }
   ],
   "coupons": [
@@ -4019,9 +4455,202 @@
       "displayOrder": 0,
       "isPrimary": true,
       "createdAt": "2026-12-20T19:09:36.762Z"
+    },
+    {
+      "id": "med_1798470173241_8utco",
+      "productId": "prod_sgdo2y67c",
+      "mediaType": "image",
+      "fileName": "product_img_1.jpg",
+      "mediaUrl": "/images/anc-headphones.jpg",
+      "thumbnailUrl": "/images/anc-headphones.jpg",
+      "displayOrder": 0,
+      "isPrimary": true,
+      "createdAt": "2026-12-28T15:02:53.241Z"
+    },
+    {
+      "id": "med_1798470182174_uls2z",
+      "productId": "prod_loi68qxje",
+      "mediaType": "image",
+      "fileName": "product_img_1.jpg",
+      "mediaUrl": "/images/anc-headphones.jpg",
+      "thumbnailUrl": "/images/anc-headphones.jpg",
+      "displayOrder": 0,
+      "isPrimary": true,
+      "createdAt": "2026-12-28T15:03:02.174Z"
     }
   ],
   "payments": [
+    {
+      "id": "pay_orde_ik6wd5a69_yfz9lemab",
+      "orderId": "orde_ik6wd5a69",
+      "buyerId": "user_customer",
+      "sellerId": "user_seller",
+      "amount": 21,
+      "commissionRate": 4,
+      "buyerCashback": 3.15,
+      "status": "pending",
+      "gateway": "razorpay",
+      "paymentMethod": "Razorpay UPI/Card",
+      "gatewayOrderId": "order_UFMMMHVMNozdIs",
+      "transactionId": null,
+      "currency": "INR",
+      "paymentMode": "live",
+      "failureReason": null,
+      "createdAt": "2026-12-23T04:40:43.887Z",
+      "updatedAt": "2026-12-23T04:40:43.887Z"
+    },
+    {
+      "id": "pay_orde_ik6wd5a69_golzo5a71",
+      "orderId": "orde_ik6wd5a69",
+      "buyerId": "user_customer",
+      "sellerId": "user_seller",
+      "amount": 12,
+      "commissionRate": 4,
+      "buyerCashback": 1.8,
+      "status": "pending",
+      "gateway": "razorpay",
+      "paymentMethod": "Razorpay UPI/Card",
+      "gatewayOrderId": "order_UFMMMHVMNozdIs",
+      "transactionId": null,
+      "currency": "INR",
+      "paymentMode": "live",
+      "failureReason": null,
+      "createdAt": "2026-12-23T04:40:43.887Z",
+      "updatedAt": "2026-12-23T04:40:43.887Z"
+    },
+    {
+      "id": "pay_orde_ik6wd5a69_anc_headphones",
+      "orderId": "orde_ik6wd5a69",
+      "buyerId": "user_customer",
+      "sellerId": "user_seller",
+      "amount": 169.99,
+      "commissionRate": 4,
+      "buyerCashback": 25.5,
+      "status": "pending",
+      "gateway": "razorpay",
+      "paymentMethod": "Razorpay UPI/Card",
+      "gatewayOrderId": "order_UFMMMHVMNozdIs",
+      "transactionId": null,
+      "currency": "INR",
+      "paymentMode": "live",
+      "failureReason": null,
+      "createdAt": "2026-12-23T04:40:43.887Z",
+      "updatedAt": "2026-12-23T04:40:43.887Z"
+    },
+    {
+      "id": "pay_orde_ik6wd5a69_6ejdl2ihl",
+      "orderId": "orde_ik6wd5a69",
+      "buyerId": "user_customer",
+      "sellerId": "user_seller",
+      "amount": 76,
+      "commissionRate": 4,
+      "buyerCashback": 11.4,
+      "status": "pending",
+      "gateway": "razorpay",
+      "paymentMethod": "Razorpay UPI/Card",
+      "gatewayOrderId": "order_UFMMMHVMNozdIs",
+      "transactionId": null,
+      "currency": "INR",
+      "paymentMode": "live",
+      "failureReason": null,
+      "createdAt": "2026-12-23T04:40:43.887Z",
+      "updatedAt": "2026-12-23T04:40:43.887Z"
+    },
+    {
+      "id": "pay_orde_ik6wd5a69_uq0iq5a7u",
+      "orderId": "orde_ik6wd5a69",
+      "buyerId": "user_customer",
+      "sellerId": "user_seller",
+      "amount": 12,
+      "commissionRate": 4,
+      "buyerCashback": 1.8,
+      "status": "pending",
+      "gateway": "razorpay",
+      "paymentMethod": "Razorpay UPI/Card",
+      "gatewayOrderId": "order_UFMMMHVMNozdIs",
+      "transactionId": null,
+      "currency": "INR",
+      "paymentMode": "live",
+      "failureReason": null,
+      "createdAt": "2026-12-23T04:40:43.887Z",
+      "updatedAt": "2026-12-23T04:40:43.887Z"
+    },
+    {
+      "id": "pay_orde_ik6wd5a69_xr04g2ars",
+      "orderId": "orde_ik6wd5a69",
+      "buyerId": "user_customer",
+      "sellerId": "user_7df01157ed2c",
+      "amount": 36,
+      "commissionRate": 10,
+      "buyerCashback": 5.4,
+      "status": "pending",
+      "gateway": "razorpay",
+      "paymentMethod": "Razorpay UPI/Card",
+      "gatewayOrderId": "order_UFMMMHVMNozdIs",
+      "transactionId": null,
+      "currency": "INR",
+      "paymentMode": "live",
+      "failureReason": null,
+      "createdAt": "2026-12-23T04:40:43.887Z",
+      "updatedAt": "2026-12-23T04:40:43.887Z"
+    },
+    {
+      "id": "pay_orde_2446u3vyr_xr04g2ars",
+      "orderId": "orde_2446u3vyr",
+      "buyerId": "user_seller",
+      "sellerId": "user_7df01157ed2c",
+      "amount": 12,
+      "commissionRate": 10,
+      "buyerCashback": 0.6,
+      "status": "completed",
+      "gateway": "razorpay",
+      "paymentMethod": "Razorpay UPI/Card",
+      "gatewayOrderId": "order_UF3seDFm2WLRqh",
+      "transactionId": "order_UF3seDFm2WLRqh",
+      "currency": "USD",
+      "paymentMode": "live",
+      "failureReason": null,
+      "createdAt": "2026-12-22T10:36:07.192Z",
+      "updatedAt": "2026-12-22T10:36:08.852Z"
+    },
+    {
+      "id": "pay_orde_2446u3vyr_f2z72rdro",
+      "orderId": "orde_2446u3vyr",
+      "buyerId": "user_seller",
+      "sellerId": "user_seller",
+      "amount": 23,
+      "commissionRate": 4,
+      "buyerCashback": 1.15,
+      "status": "completed",
+      "gateway": "razorpay",
+      "paymentMethod": "Razorpay UPI/Card",
+      "gatewayOrderId": "order_UF3seDFm2WLRqh",
+      "transactionId": "order_UF3seDFm2WLRqh",
+      "currency": "USD",
+      "paymentMode": "live",
+      "failureReason": null,
+      "createdAt": "2026-12-22T10:36:07.192Z",
+      "updatedAt": "2026-12-22T10:36:09.301Z"
+    },
+    {
+      "id": "pay_orde_2446u3vyr_uq0iq5a7u",
+      "orderId": "orde_2446u3vyr",
+      "buyerId": "user_seller",
+      "sellerId": "user_seller",
+      "amount": 12,
+      "commissionRate": 4,
+      "buyerCashback": 0.6,
+      "status": "completed",
+      "gateway": "razorpay",
+      "paymentMethod": "Razorpay UPI/Card",
+      "gatewayOrderId": "order_UF3seDFm2WLRqh",
+      "transactionId": "order_UF3seDFm2WLRqh",
+      "currency": "USD",
+      "paymentMode": "live",
+      "failureReason": null,
+      "createdAt": "2026-12-22T10:36:07.192Z",
+      "updatedAt": "2026-12-22T10:36:08.359Z"
+    },
     {
       "id": "pay_orde_e6qw1in9x_6ejdl2ihl",
       "orderId": "orde_e6qw1in9x",
@@ -4175,25 +4804,6 @@
       "updatedAt": "2026-12-18T10:24:45.273Z"
     },
     {
-      "id": "pay_orde_4z7ba6m3u_uq0iq5a7u",
-      "orderId": "orde_4z7ba6m3u",
-      "buyerId": "user_0vjm2binq",
-      "sellerId": "user_seller",
-      "amount": 12,
-      "commissionRate": 4,
-      "buyerCashback": 0.24,
-      "status": "completed",
-      "gateway": "razorpay",
-      "paymentMethod": "Razorpay UPI/Card",
-      "gatewayOrderId": "order_mock_ofzw2qbrwbr",
-      "transactionId": "order_mock_ofzw2qbrwbr",
-      "currency": "INR",
-      "paymentMode": "sandbox",
-      "failureReason": null,
-      "createdAt": "2026-12-18T09:39:55.353Z",
-      "updatedAt": "2026-12-18T09:41:10.655Z"
-    },
-    {
       "id": "pay_orde_4z7ba6m3u_5rz9bwg16",
       "orderId": "orde_4z7ba6m3u",
       "buyerId": "user_0vjm2binq",
@@ -4211,6 +4821,25 @@
       "failureReason": null,
       "createdAt": "2026-12-18T09:39:55.353Z",
       "updatedAt": "2026-12-18T09:41:11.494Z"
+    },
+    {
+      "id": "pay_orde_4z7ba6m3u_uq0iq5a7u",
+      "orderId": "orde_4z7ba6m3u",
+      "buyerId": "user_0vjm2binq",
+      "sellerId": "user_seller",
+      "amount": 12,
+      "commissionRate": 4,
+      "buyerCashback": 0.24,
+      "status": "completed",
+      "gateway": "razorpay",
+      "paymentMethod": "Razorpay UPI/Card",
+      "gatewayOrderId": "order_mock_ofzw2qbrwbr",
+      "transactionId": "order_mock_ofzw2qbrwbr",
+      "currency": "INR",
+      "paymentMode": "sandbox",
+      "failureReason": null,
+      "createdAt": "2026-12-18T09:39:55.353Z",
+      "updatedAt": "2026-12-18T09:41:10.655Z"
     },
     {
       "id": "pay_orde_v29wg6hag_6ejdl2ihl",
@@ -5105,5 +5734,6 @@
       "createdAt": "2026-07-14T03:33:10.780Z",
       "updatedAt": "2026-12-08T12:02:29.006Z"
     }
-  ]
+  ],
+  "subscriptions": []
 }
