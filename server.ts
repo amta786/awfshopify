@@ -388,8 +388,8 @@ export async function createExpressApp(options: { attachVite?: boolean } = {}) {
 
   // --- API ROUTES ---
 
-  // QuickSync marketplace synchronisation (admin only)
-  app.use('/api/quicksync', requireRole('admin'), createQuickSyncRouter(broadcastCatalogUpdate));
+  // QuickSync marketplace synchronisation (seller-isolated for sellers; full platform mode for admins)
+  app.use('/api/quicksync', requireRole('seller', 'admin'), createQuickSyncRouter(broadcastCatalogUpdate));
 
   app.get('/api/health', (_req, res) => {
     res.json({

@@ -12,6 +12,7 @@ import { SellerLiveStudio } from './SellerLiveStudio';
 import { S3ImageUploader } from './S3ImageUploader';
 import { BulkProductImportModal } from './BulkProductImportModal';
 import { SellerSkillsPanel } from './SellerSkillsPanel';
+import { QuickSyncPanel } from './QuickSyncPanel';
 import { parseJsonOrNull, parseJsonOrThrow, parseJsonSafe, formatHttpStatus } from '../utils/safeJson';
 import { normalizeSellerId } from '../utils/seller';
 import { getFallbackImage, resolveImageUrl } from '../utils/imageFallback';
@@ -25,7 +26,7 @@ export const SellerDashboard: React.FC = () => {
   const [catalogScope, setCatalogScope] = useState<'mine' | 'all'>('mine');
   const userSelectedScopeRef = useRef(false);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'inventory' | 'live' | 's3_media' | 'skills'>('inventory');
+  const [activeTab, setActiveTab] = useState<'inventory' | 'quicksync' | 'live' | 's3_media' | 'skills'>('inventory');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBulkImportModalOpen, setIsBulkImportModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
@@ -602,6 +603,18 @@ export const SellerDashboard: React.FC = () => {
           Inventory Catalog
         </button>
         <button
+          onClick={() => setActiveTab('quicksync')}
+          className={`px-6 py-3 text-xs font-black uppercase tracking-wider border-b-2 transition flex items-center gap-2 cursor-pointer ${
+            activeTab === 'quicksync'
+              ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
+              : 'border-transparent text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300'
+          }`}
+          id="btn-tab-quicksync"
+        >
+          <Layers className="h-4 w-4" />
+          QuickSync
+        </button>
+        <button
           onClick={() => setActiveTab('skills')}
           className={`px-6 py-3 text-xs font-black uppercase tracking-wider border-b-2 transition flex items-center gap-2 cursor-pointer ${
             activeTab === 'skills'
@@ -814,6 +827,8 @@ export const SellerDashboard: React.FC = () => {
             })()}
           </div>
         </>
+      ) : activeTab === 'quicksync' ? (
+        <QuickSyncPanel mode="seller" />
       ) : activeTab === 'skills' ? (
         <SellerSkillsPanel products={products} />
       ) : activeTab === 's3_media' ? (

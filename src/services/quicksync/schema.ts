@@ -40,4 +40,15 @@ CREATE TABLE IF NOT EXISTS qs_sync_conflicts (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS qs_conflicts_open_idx
   ON qs_sync_conflicts(connection_id, internal_id) WHERE status = 'open';
+CREATE TABLE IF NOT EXISTS qs_seller_credentials (
+  seller_id text NOT NULL,
+  platform text NOT NULL,
+  config_json text NOT NULL DEFAULT '{}',
+  secrets_enc text NOT NULL,
+  key_hints_json text NOT NULL DEFAULT '{}',
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (seller_id, platform)
+);
+ALTER TABLE qs_connections ADD COLUMN IF NOT EXISTS seller_id text;
+ALTER TABLE qs_sync_jobs ADD COLUMN IF NOT EXISTS seller_id text;
 `;

@@ -151,7 +151,7 @@ export async function pushProducts(
 
 export async function importProducts(
   items: ChannelItem[],
-  channel: { label: string; priceRate: number | null },
+  channel: { label: string; priceRate: number | null; sellerId?: string },
   allProducts: Product[],
   create: (product: Omit<Product, 'id' | 'createdAt'>) => Promise<Product>,
   store: SyncStore,
@@ -160,7 +160,7 @@ export async function importProducts(
   const result = emptyResult();
   const known = new Set(skuCounts(allProducts).keys());
 
-  const { label, priceRate } = channel;
+  const { label, priceRate, sellerId = 'user_seller' } = channel;
   if (priceRate === null) throw new Error(`Set the ${label} price rate before importing, so prices convert correctly`);
 
   for (const v of items) {
@@ -187,7 +187,7 @@ export async function importProducts(
           specifications: {},
           variants: [],
           shippingInfo: { weight: 0, dimensions: '', estimatedDays: '', returnPolicy: '', cost: 0 },
-          sellerId: 'user_seller',
+          sellerId,
         });
         await store.saveMapping(created.id, v.id, stock);
       }
